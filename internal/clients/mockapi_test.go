@@ -128,7 +128,7 @@ func (m *mockAPI) create(path string, body map[string]any) map[string]any {
 	case strings.HasPrefix(path, "vaults/") && strings.HasSuffix(path, "/credentials"):
 		prefix = "vcrd"
 		maps.Copy(obj, map[string]any{
-			"vault_id": strings.Split(path, "/")[1],
+			"vault_id":     strings.Split(path, "/")[1],
 			"display_name": nil, "metadata": map[string]any{}, "updated_at": "2026-12-30T00:00:00Z",
 		})
 	default:
