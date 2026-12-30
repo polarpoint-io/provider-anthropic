@@ -83,3 +83,11 @@ func configureSkill(p *ujconfig.Provider) {
 		}
 	})
 }
+
+// Synchronous makes the controllers wait for the API, which answers at once.
+// Upjet's default is to create in the background and to keep the new ID in
+// memory until the next reconcile. One that overlaps with the create can lose
+// the ID, and the provider then creates the object a second time.
+func Synchronous() ujconfig.ResourceOption {
+	return func(r *ujconfig.Resource) { r.UseAsync = false }
+}

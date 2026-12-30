@@ -185,6 +185,9 @@ jobs:
       - name: Run Unit Tests
         run: make -j2 test
 
+      - name: Run Against an API Server
+        run: make test.envtest
+
       - name: Publish Unit Test Coverage
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:

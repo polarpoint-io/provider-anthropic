@@ -82,3 +82,14 @@ func TestSkillTakesNoFilesFromDisk(t *testing.T) {
 		}
 	}
 }
+
+// TestEveryResourceIsSynchronous keeps creates from losing the new ID.
+func TestEveryResourceIsSynchronous(t *testing.T) {
+	for _, p := range []*ujconfig.Provider{GetProvider(), GetProviderNamespaced()} {
+		for name, r := range p.Resources {
+			if r.UseAsync {
+				t.Errorf("%s in %s is asynchronous", name, p.RootGroup)
+			}
+		}
+	}
+}

@@ -10,6 +10,9 @@ on:
         description: 'Tag message'
         required: true
 
+permissions:
+  contents: write
+
 jobs:
   tag:
     uses: crossplane-contrib/provider-workflows/.github/workflows/tag.yml@d8bb2978c8987635b2fddb5bd9c2868bd14117b0 # main

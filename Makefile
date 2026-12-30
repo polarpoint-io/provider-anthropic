@@ -62,17 +62,17 @@ CROSSPLANE_VERSION = 2.5.0
 # ====================================================================================
 # Setup Images
 
-REGISTRY_ORGS ?= ghcr.io/crossplane-contrib
+REGISTRY_ORGS ?= ghcr.io/polarpoint-io
 IMAGES = $(PROJECT_NAME)
 -include build/makelib/imagelight.mk
 
 # ====================================================================================
 # Setup XPKG
 
-XPKG_REG_ORGS ?= ghcr.io/crossplane-contrib
+XPKG_REG_ORGS ?= ghcr.io/polarpoint-io
 # NOTE(hasheddan): skip promoting on xpkg.crossplane.io as channel tags are
 # inferred.
-XPKG_REG_ORGS_NO_PROMOTE ?= ghcr.io/crossplane-contrib
+XPKG_REG_ORGS_NO_PROMOTE ?= ghcr.io/polarpoint-io
 XPKGS = $(PROJECT_NAME)
 -include build/makelib/xpkg.mk
 
@@ -170,6 +170,15 @@ submodules:
 	@git submodule sync
 	@git submodule update --init --recursive
 
+# Runs the provider's binary against a real Kubernetes API server and a mock of
+# the Anthropic API.
+SETUP_ENVTEST_VERSION = release-0.25
+test.envtest:
+	@$(INFO) running the provider against an API server
+	@KUBEBUILDER_ASSETS="$$(go run sigs.k8s.io/controller-runtime/tools/setup-envtest@$(SETUP_ENVTEST_VERSION) use -p path)" \
+		go test -tags envtest -run TestProviderAgainstAPIServer ./internal/clients || $(FAIL)
+	@$(OK) running the provider against an API server
+
 # This is for running out-of-cluster locally, and is for convenience. Running
 # this make target will print out the command which was used. For more control,
 # try running the binary directly with different arguments.
@@ -238,7 +247,7 @@ schema-version-diff:
 	./scripts/version_diff.py config/generated.lst "$(WORK_DIR)/schema.json.$${PREV_PROVIDER_VERSION}" config/schema.json
 	@$(OK) Checking for native state schema version changes
 
-.PHONY: cobertura submodules fallthrough run crds.clean
+.PHONY: test.envtest cobertura submodules fallthrough run crds.clean
 
 # ====================================================================================
 # Special Targets

@@ -30,6 +30,7 @@ func GetProvider() *ujconfig.Provider {
 		ujconfig.WithDefaultResourceOptions(
 			ExternalNameConfigurations(),
 			GroupKindOverrides(),
+			Synchronous(),
 			DropGeneratedExamples(),
 		))
 
@@ -50,6 +51,7 @@ func GetProviderNamespaced() *ujconfig.Provider {
 		ujconfig.WithDefaultResourceOptions(
 			ExternalNameConfigurations(),
 			GroupKindOverrides(),
+			Synchronous(),
 			DropGeneratedExamples(),
 		))
 

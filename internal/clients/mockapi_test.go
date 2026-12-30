@@ -45,6 +45,17 @@ func newMockAPI(t *testing.T) *mockAPI {
 	return m
 }
 
+// seed adds the objects that exist without anybody creating them.
+func (m *mockAPI) seed() {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.objects["organizations/compliance_settings"] = map[string]any{"state": union("disabled")}
+	m.objects["organizations/claude_tag/slack_workspaces/slws_REPLACE_ME"] = map[string]any{
+		"id": "slws_REPLACE_ME", "slack": map[string]any{"workspace_id": "T0123ABCD"},
+		"settings": map[string]any{"enabled": false, "instructions": nil, "reply_mode": union("automatic")},
+	}
+}
+
 // takeWrites returns the calls that were not reads since the last takeWrites.
 func (m *mockAPI) takeWrites() []apiCall {
 	m.mu.Lock()

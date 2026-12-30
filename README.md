@@ -61,6 +61,19 @@ such as VaultCredential, Memory or TunnelCertificate, also needs the parent's ID
 WorkspaceMember or RBACGroupMember is the user's, that of a WorkspaceServiceAccount the service account's,
 and that of a FederationRuleWorkspace the workspace's.
 
+## Install
+
+It needs Crossplane v2.
+
+```yaml
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: provider-anthropic
+spec:
+  package: ghcr.io/polarpoint-io/provider-anthropic:v0.1.0
+```
+
 ## Credentials
 
 The provider reads its configuration from a JSON secret whose keys are the argument names of the
@@ -164,6 +177,7 @@ update and delete with the real reconcile client and Terraform provider, against
 ```console
 make run           # run against the current kubeconfig
 make build         # build the binary, image and package
+make test.envtest  # run the binary against a Kubernetes API server and the mock API
 make local-deploy  # install into a kind cluster
 ```
 

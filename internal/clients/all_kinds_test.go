@@ -150,11 +150,7 @@ func TestExamplesLifecycle(t *testing.T) {
 			if strings.HasPrefix(name, "anthropic_beta_bedrock_") {
 				useBedrock(h)
 			}
-			h.api.objects["organizations/compliance_settings"] = map[string]any{"state": union("disabled")}
-			h.api.objects["organizations/claude_tag/slack_workspaces/slws_REPLACE_ME"] = map[string]any{
-				"id": "slws_REPLACE_ME", "slack": map[string]any{"workspace_id": "T0123ABCD"},
-				"settings": map[string]any{"enabled": false, "instructions": nil, "reply_mode": union("automatic")},
-			}
+			h.api.seed()
 
 			if r, ok := mg.(interface {
 				ResolveReferences(context.Context, client.Reader) error
