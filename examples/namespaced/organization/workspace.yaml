@@ -1,0 +1,13 @@
+apiVersion: organization.anthropic.m.crossplane.io/v1alpha1
+kind: Workspace
+metadata:
+  name: research
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: research
+    # Deleting a workspace archives it permanently. Set this to false first.
+    deletionProtection: true
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
