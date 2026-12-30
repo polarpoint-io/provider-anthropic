@@ -7,7 +7,7 @@
 > itself, not about this provider.
 
 > [!WARNING]
-> **Alpha, and not released yet.** Every kind is `v1alpha1` and has only been run against a mock of the
+> **Alpha.** Every kind is `v1alpha1` and has only been run against a mock of the
 > Anthropic API, not against a live organization. Deleting a workspace or a service account archives it
 > permanently, so try this on an organization you can afford to clutter.
 

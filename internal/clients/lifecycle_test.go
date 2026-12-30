@@ -378,7 +378,11 @@ func TestVaultCredentialLifecycle(t *testing.T) {
 			}
 			h.settled("after rotation", mg)
 
-			if raw, _ := json.Marshal(mg); strings.Contains(string(raw), "hush-") {
+			raw, err := json.Marshal(mg)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if strings.Contains(string(raw), "hush-") {
 				t.Errorf("a secret leaked into the managed resource: %s", raw)
 			}
 			if err := h.delete(mg); err != nil {
