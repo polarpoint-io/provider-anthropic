@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: example-telemetry
+  namespace: crossplane-system
+type: Opaque
+stringData:
+  # Every key is sent as a header.
+  Authorization: Bearer REPLACE_ME
+---
+apiVersion: organization.anthropic.crossplane.io/v1alpha1
+kind: TelemetryDestination
+metadata:
+  name: gateway
+spec:
+  forProvider:
+    displayName: Example gateway
+    endpointUrl: https://gateway.example.com
+    headersWoSecretRef:
+      name: example-telemetry
+      namespace: crossplane-system
+    # Change this whenever the headers change, or the new ones are not sent.
+    headersWoVersion: 1
+    workspaces:
+      include:
+        workspaceIdsRefs:
+          - name: research
+  providerConfigRef:
+    name: default

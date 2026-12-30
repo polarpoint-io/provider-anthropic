@@ -1,0 +1,20 @@
+apiVersion: agents.anthropic.m.crossplane.io/v1alpha1
+kind: Skill
+metadata:
+  name: sql-style
+  namespace: crossplane-system
+spec:
+  forProvider:
+    displayName: House SQL style
+    file:
+      - path: sql-style/SKILL.md
+        content: |
+          ---
+          name: sql-style
+          description: Write SQL that follows the team's house style.
+          ---
+
+          Lowercase keywords, one clause per line, CTEs over nested subqueries.
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

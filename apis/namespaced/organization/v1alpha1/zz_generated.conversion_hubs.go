@@ -7,7 +7,40 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *BetaWorkspace) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ComplianceSettings) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ExternalKey) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ExternalStorage) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *OrganizationWebhook) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RBACGroup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RBACGroupMember) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ServiceAccount) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *SpendLimit) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TelemetryDestination) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Workspace) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *WorkspaceMember) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *WorkspaceServiceAccount) Hub() {}

@@ -114,7 +114,7 @@ type EnvironmentVariableInitParameters struct {
 	InjectionLocation *InjectionLocationInitParameters `json:"injectionLocation,omitempty" tf:"injection_location,omitempty"`
 
 	// (Attributes) Outbound hosts the secret value is substituted on. (see below for nested schema)
-	Networking *NetworkingInitParameters `json:"networking,omitempty" tf:"networking,omitempty"`
+	Networking *EnvironmentVariableNetworkingInitParameters `json:"networking,omitempty" tf:"networking,omitempty"`
 
 	// creates) the resource.
 	// Name of the environment variable. Immutable after create.
@@ -129,13 +129,42 @@ type EnvironmentVariableInitParameters struct {
 	SecretValueWoVersion *float64 `json:"secretValueWoVersion,omitempty" tf:"secret_value_wo_version,omitempty"`
 }
 
+type EnvironmentVariableNetworkingInitParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	Limited *NetworkingLimitedInitParameters `json:"limited,omitempty" tf:"limited,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Unrestricted *NetworkingUnrestrictedInitParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
+}
+
+type EnvironmentVariableNetworkingObservation struct {
+
+	// (Attributes) (see below for nested schema)
+	Limited *NetworkingLimitedObservation `json:"limited,omitempty" tf:"limited,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	Unrestricted *NetworkingUnrestrictedParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
+}
+
+type EnvironmentVariableNetworkingParameters struct {
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Limited *NetworkingLimitedParameters `json:"limited,omitempty" tf:"limited,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Unrestricted *NetworkingUnrestrictedParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
+}
+
 type EnvironmentVariableObservation struct {
 
 	// (Attributes) Where in the outbound request the secret value may be substituted. (see below for nested schema)
 	InjectionLocation *InjectionLocationObservation `json:"injectionLocation,omitempty" tf:"injection_location,omitempty"`
 
 	// (Attributes) Outbound hosts the secret value is substituted on. (see below for nested schema)
-	Networking *NetworkingObservation `json:"networking,omitempty" tf:"networking,omitempty"`
+	Networking *EnvironmentVariableNetworkingObservation `json:"networking,omitempty" tf:"networking,omitempty"`
 
 	// creates) the resource.
 	// Name of the environment variable. Immutable after create.
@@ -154,7 +183,7 @@ type EnvironmentVariableParameters struct {
 
 	// (Attributes) Outbound hosts the secret value is substituted on. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	Networking *NetworkingParameters `json:"networking,omitempty" tf:"networking,omitempty"`
+	Networking *EnvironmentVariableNetworkingParameters `json:"networking,omitempty" tf:"networking,omitempty"`
 
 	// creates) the resource.
 	// Name of the environment variable. Immutable after create.
@@ -205,34 +234,6 @@ type InjectionLocationParameters struct {
 	// Substitute when the placeholder appears in a request header value. Defaults to `false` when `body` is `true`.
 	// +kubebuilder:validation:Optional
 	Header *bool `json:"header,omitempty" tf:"header,omitempty"`
-}
-
-type LimitedInitParameters struct {
-
-	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
-	// The destination hosts of the outbound requests that the credential's secret is substituted into.
-	//
-	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
-	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
-}
-
-type LimitedObservation struct {
-
-	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
-	// The destination hosts of the outbound requests that the credential's secret is substituted into.
-	//
-	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
-	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
-}
-
-type LimitedParameters struct {
-
-	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
-	// The destination hosts of the outbound requests that the credential's secret is substituted into.
-	//
-	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
-	// +kubebuilder:validation:Optional
-	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
 type McpOauthInitParameters struct {
@@ -309,42 +310,41 @@ type McpOauthParameters struct {
 	Refresh *RefreshParameters `json:"refresh,omitempty" tf:"refresh,omitempty"`
 }
 
-type NetworkingInitParameters struct {
+type NetworkingLimitedInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
-	Limited *LimitedInitParameters `json:"limited,omitempty" tf:"limited,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	Unrestricted *UnrestrictedInitParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
+	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
+	// The destination hosts of the outbound requests that the credential's secret is substituted into.
+	//
+	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
+	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
-type NetworkingObservation struct {
+type NetworkingLimitedObservation struct {
 
-	// (Attributes) (see below for nested schema)
-	Limited *LimitedObservation `json:"limited,omitempty" tf:"limited,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	Unrestricted *UnrestrictedParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
+	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
+	// The destination hosts of the outbound requests that the credential's secret is substituted into.
+	//
+	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
+	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
-type NetworkingParameters struct {
+type NetworkingLimitedParameters struct {
 
-	// (Attributes) (see below for nested schema)
+	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
+	// The destination hosts of the outbound requests that the credential's secret is substituted into.
+	//
+	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
 	// +kubebuilder:validation:Optional
-	Limited *LimitedParameters `json:"limited,omitempty" tf:"limited,omitempty"`
-
-	// (Attributes) (see below for nested schema)
-	// +kubebuilder:validation:Optional
-	Unrestricted *UnrestrictedParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
+	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
-type NoneInitParameters struct {
+type NetworkingUnrestrictedInitParameters struct {
 }
 
-type NoneObservation struct {
+type NetworkingUnrestrictedObservation struct {
 }
 
-type NoneParameters struct {
+type NetworkingUnrestrictedParameters struct {
 }
 
 type RefreshInitParameters struct {
@@ -489,7 +489,16 @@ type TokenEndpointAuthInitParameters struct {
 	ClientSecretPost *ClientSecretPostInitParameters `json:"clientSecretPost,omitempty" tf:"client_secret_post,omitempty"`
 
 	// creates) the resource. (see below for nested schema)
-	None *NoneInitParameters `json:"none,omitempty" tf:"none,omitempty"`
+	None *TokenEndpointAuthNoneInitParameters `json:"none,omitempty" tf:"none,omitempty"`
+}
+
+type TokenEndpointAuthNoneInitParameters struct {
+}
+
+type TokenEndpointAuthNoneObservation struct {
+}
+
+type TokenEndpointAuthNoneParameters struct {
 }
 
 type TokenEndpointAuthObservation struct {
@@ -501,7 +510,7 @@ type TokenEndpointAuthObservation struct {
 	ClientSecretPost *ClientSecretPostObservation `json:"clientSecretPost,omitempty" tf:"client_secret_post,omitempty"`
 
 	// creates) the resource. (see below for nested schema)
-	None *NoneParameters `json:"none,omitempty" tf:"none,omitempty"`
+	None *TokenEndpointAuthNoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 }
 
 type TokenEndpointAuthParameters struct {
@@ -516,16 +525,7 @@ type TokenEndpointAuthParameters struct {
 
 	// creates) the resource. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	None *NoneParameters `json:"none,omitempty" tf:"none,omitempty"`
-}
-
-type UnrestrictedInitParameters struct {
-}
-
-type UnrestrictedObservation struct {
-}
-
-type UnrestrictedParameters struct {
+	None *TokenEndpointAuthNoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 }
 
 type VaultCredentialInitParameters struct {
@@ -549,7 +549,16 @@ type VaultCredentialInitParameters struct {
 	// creates) the resource.
 	// Identifier of the vault to create the credential in.
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// +crossplane:generate:reference:type=github.com/polarpoint-io/provider-anthropic/apis/cluster/agents/v1alpha1.Vault
 	VaultID *string `json:"vaultId,omitempty" tf:"vault_id,omitempty"`
+
+	// Reference to a Vault in agents to populate vaultId.
+	// +kubebuilder:validation:Optional
+	VaultIDRef *v2.Reference `json:"vaultIdRef,omitempty" tf:"-"`
+
+	// Selector for a Vault in agents to populate vaultId.
+	// +kubebuilder:validation:Optional
+	VaultIDSelector *v2.Selector `json:"vaultIdSelector,omitempty" tf:"-"`
 }
 
 type VaultCredentialObservation struct {
@@ -616,8 +625,17 @@ type VaultCredentialParameters struct {
 	// creates) the resource.
 	// Identifier of the vault to create the credential in.
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// +crossplane:generate:reference:type=github.com/polarpoint-io/provider-anthropic/apis/cluster/agents/v1alpha1.Vault
 	// +kubebuilder:validation:Optional
 	VaultID *string `json:"vaultId,omitempty" tf:"vault_id,omitempty"`
+
+	// Reference to a Vault in agents to populate vaultId.
+	// +kubebuilder:validation:Optional
+	VaultIDRef *v2.Reference `json:"vaultIdRef,omitempty" tf:"-"`
+
+	// Selector for a Vault in agents to populate vaultId.
+	// +kubebuilder:validation:Optional
+	VaultIDSelector *v2.Selector `json:"vaultIdSelector,omitempty" tf:"-"`
 }
 
 // VaultCredentialSpec defines the desired state of VaultCredential
@@ -657,7 +675,6 @@ type VaultCredential struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.auth) || (has(self.initProvider) && has(self.initProvider.auth))",message="spec.forProvider.auth is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.vaultId) || (has(self.initProvider) && has(self.initProvider.vaultId))",message="spec.forProvider.vaultId is a required parameter"
 	Spec   VaultCredentialSpec   `json:"spec"`
 	Status VaultCredentialStatus `json:"status,omitempty"`
 }

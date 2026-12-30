@@ -1,0 +1,21 @@
+apiVersion: agents.anthropic.m.crossplane.io/v1alpha1
+kind: Agent
+metadata:
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: example
+    description: A general-purpose starter agent.
+    model:
+      id: claude-opus-5-5
+    system: You research, write code and run commands to complete the user's task.
+    skills:
+      - custom:
+          skillIdRef:
+            name: sql-style
+    tools:
+      - agentToolset20260401: {}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

@@ -33,6 +33,8 @@ func GetProvider() *ujconfig.Provider {
 			DropGeneratedExamples(),
 		))
 
+	configureReferences(pc)
+	configureSkill(pc)
 	pc.ConfigureResources()
 	return pc
 }
@@ -51,6 +53,8 @@ func GetProviderNamespaced() *ujconfig.Provider {
 			DropGeneratedExamples(),
 		))
 
+	configureReferences(pc)
+	configureSkill(pc)
 	pc.ConfigureResources()
 	return pc
 }

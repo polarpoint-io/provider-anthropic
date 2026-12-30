@@ -1,0 +1,9 @@
+apiVersion: agents.anthropic.crossplane.io/v1alpha1
+kind: Tunnel
+metadata:
+  name: internal
+spec:
+  forProvider:
+    displayName: Internal MCP servers
+  providerConfigRef:
+    name: default

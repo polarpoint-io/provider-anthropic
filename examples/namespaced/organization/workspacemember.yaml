@@ -1,0 +1,14 @@
+apiVersion: organization.anthropic.m.crossplane.io/v1alpha1
+kind: WorkspaceMember
+metadata:
+  name: research-admin
+  namespace: crossplane-system
+spec:
+  forProvider:
+    workspaceIdRef:
+      name: research
+    userId: user_REPLACE_ME
+    workspaceRole: workspace_admin
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

@@ -64,24 +64,34 @@ func newHarness(t *testing.T, resource string) *harness {
 			t.Fatal(err)
 		}
 	}
-	creds, err := json.Marshal(map[string]string{
-		keyOrganizationID: testOrganization, keyAuthToken: "test-token", "base_url": api.URL,
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	pc := &v1beta1.ClusterProviderConfig{ObjectMeta: metav1.ObjectMeta{Name: "default"}}
-	pc.Spec.Credentials.Source = xpv2.CredentialsSourceSecret
-	pc.Spec.Credentials.SecretRef = &xpv2.SecretKeySelector{
-		SecretReference: xpv2.SecretReference{Name: "creds", Namespace: "crossplane-system"}, Key: "credentials",
-	}
 	h := &harness{
 		t: t, api: api, cfg: testProvider.Resources[resource],
-		kube: fake.NewClientBuilder().WithScheme(scheme).WithInterceptorFuncs(clusterScopedGet).WithObjects(pc,
-			secret("crossplane-system", "creds", map[string]string{"credentials": string(creds)})).Build(),
+		kube: fake.NewClientBuilder().WithScheme(scheme).WithInterceptorFuncs(clusterScopedGet).Build(),
 	}
+	h.addProviderConfig("default", map[string]string{
+		keyOrganizationID: testOrganization, keyAuthToken: "test-token", "base_url": api.URL,
+	})
 	h.restart()
 	return h
+}
+
+// addProviderConfig creates a ClusterProviderConfig with its credentials.
+func (h *harness) addProviderConfig(name string, credentials map[string]string) {
+	h.t.Helper()
+	raw, err := json.Marshal(credentials)
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	pc := &v1beta1.ClusterProviderConfig{ObjectMeta: metav1.ObjectMeta{Name: name}}
+	pc.Spec.Credentials.Source = xpv2.CredentialsSourceSecret
+	pc.Spec.Credentials.SecretRef = &xpv2.SecretKeySelector{
+		SecretReference: xpv2.SecretReference{Name: name, Namespace: "crossplane-system"}, Key: "credentials",
+	}
+	for _, o := range []client.Object{pc, secret("crossplane-system", name, map[string]string{"credentials": string(raw)})} {
+		if err := h.kube.Create(context.Background(), o); err != nil {
+			h.t.Fatal(err)
+		}
+	}
 }
 
 // clusterScopedGet drops the namespace when it gets a ClusterProviderConfig,
@@ -298,7 +308,7 @@ func credentialCases() map[string]credentialCase {
 		"EnvironmentVariable": {
 			auth: agents.AuthParameters{EnvironmentVariable: &agents.EnvironmentVariableParameters{
 				SecretName: ptr("API_TOKEN"), SecretValueWoSecretRef: ref(secretToken), SecretValueWoVersion: ptr(1.0),
-				Networking: &agents.NetworkingParameters{Limited: &agents.LimitedParameters{AllowedHosts: []*string{ptr("api.example.com")}}},
+				Networking: &agents.EnvironmentVariableNetworkingParameters{Limited: &agents.NetworkingLimitedParameters{AllowedHosts: []*string{ptr("api.example.com")}}},
 			}},
 			secrets: map[string]string{"secret_value": secretToken},
 			bump:    func(a *agents.AuthParameters) { a.EnvironmentVariable.SecretValueWoVersion = ptr(2.0) },

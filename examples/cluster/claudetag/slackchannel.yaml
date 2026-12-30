@@ -1,0 +1,14 @@
+apiVersion: claudetag.anthropic.crossplane.io/v1alpha1
+kind: SlackChannel
+metadata:
+  name: support
+spec:
+  forProvider:
+    slack:
+      channelId: C0456EFGH
+      workspaceId: T0123ABCD
+    settings:
+      enabled: true
+      instructions: Keep replies short.
+  providerConfigRef:
+    name: default

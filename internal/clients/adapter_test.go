@@ -30,28 +30,25 @@ func optionalInterfaces(r fwresource.Resource) map[string]bool {
 	return out
 }
 
-func TestProtectedProviderWrapsEveryProtectedResource(t *testing.T) {
+func TestAdaptedProviderWrapsEveryResource(t *testing.T) {
 	ctx := context.Background()
 	upstream := xpprovider.New().Resources(ctx)
-	wrapped := (&protectedProvider{Provider: xpprovider.New()}).Resources(ctx)
+	wrapped := (&adaptedProvider{Provider: xpprovider.New()}).Resources(ctx)
 	if len(upstream) != len(wrapped) {
 		t.Fatalf("got %d resources, want %d", len(wrapped), len(upstream))
 	}
 	count := 0
 	for i := range upstream {
 		raw, got := upstream[i](), wrapped[i]()
-		meta, schema := &fwresource.MetadataResponse{}, &fwresource.SchemaResponse{}
+		meta := &fwresource.MetadataResponse{}
 		raw.Metadata(ctx, fwresource.MetadataRequest{ProviderTypeName: "anthropic"}, meta)
-		raw.Schema(ctx, fwresource.SchemaRequest{}, schema)
-
-		_, plain := got.(*protectedResource)
-		_, upgradable := got.(*upgradableProtectedResource)
-		_, hasFlag := schema.Schema.Attributes[argDeletionProtection]
-		if hasFlag {
-			count++
+		a, ok := got.(*adaptedResource)
+		if !ok {
+			t.Errorf("%s: got a %T", meta.TypeName, got)
+			continue
 		}
-		if hasFlag != (plain || upgradable) {
-			t.Errorf("%s: has flag %v, but got a %T", meta.TypeName, hasFlag, got)
+		if a.protectable {
+			count++
 		}
 		want, have := optionalInterfaces(raw), optionalInterfaces(got)
 		for name := range want {
@@ -65,7 +62,7 @@ func TestProtectedProviderWrapsEveryProtectedResource(t *testing.T) {
 	}
 }
 
-func TestWithDeletionProtection(t *testing.T) {
+func TestAdaptDeletionProtection(t *testing.T) {
 	yes, no := true, false
 	for name, tc := range map[string]struct {
 		forProvider, initProvider *bool
@@ -81,11 +78,11 @@ func TestWithDeletionProtection(t *testing.T) {
 			mg := &v1alpha1.Workspace{}
 			mg.Spec.ForProvider.DeletionProtection = tc.forProvider
 			mg.Spec.InitProvider.DeletionProtection = tc.initProvider
-			p, err := withDeletionProtection(xpprovider.New(), mg)
+			p, err := adapt(xpprovider.New(), mg, nil)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if got := p.(*protectedProvider).protected; got != tc.want {
+			if got := p.(*adaptedProvider).protected; got != tc.want {
 				t.Errorf("got %v, want %v", got, tc.want)
 			}
 		})

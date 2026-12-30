@@ -1,0 +1,12 @@
+apiVersion: federation.anthropic.m.crossplane.io/v1alpha1
+kind: FederationIssuer
+metadata:
+  name: github-actions
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: github-actions
+    issuerUrl: https://token.actions.githubusercontent.com
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

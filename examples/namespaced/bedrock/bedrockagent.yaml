@@ -1,0 +1,20 @@
+apiVersion: bedrock.anthropic.m.crossplane.io/v1alpha1
+kind: BedrockAgent
+metadata:
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: example
+    description: A general-purpose starter agent.
+    model:
+      id: us.anthropic.claude-sonnet-5-5
+    executionIdentity:
+      awsRole:
+        roleArn: arn:aws:iam::111122223333:role/ExampleAgentRole
+    system: You research, write code and run commands to complete the user's task.
+    tools:
+      - agentToolset20260401: {}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: bedrock

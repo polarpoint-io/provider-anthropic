@@ -1,0 +1,11 @@
+apiVersion: agents.anthropic.crossplane.io/v1alpha1
+kind: Vault
+metadata:
+  name: example
+spec:
+  forProvider:
+    displayName: Example vault
+    metadata:
+      environment: production
+  providerConfigRef:
+    name: default

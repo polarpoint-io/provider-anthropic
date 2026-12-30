@@ -7,4 +7,31 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *Agent) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Deployment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Environment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Memory) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *MemoryStore) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Skill) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Tunnel) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TunnelCertificate) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Vault) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *VaultCredential) Hub() {}

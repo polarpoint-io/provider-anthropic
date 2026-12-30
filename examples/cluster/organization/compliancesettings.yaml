@@ -1,0 +1,11 @@
+# The settings always exist. Deleting this leaves them as they are.
+apiVersion: organization.anthropic.crossplane.io/v1alpha1
+kind: ComplianceSettings
+metadata:
+  name: organization
+spec:
+  forProvider:
+    state:
+      enabled: {}
+  providerConfigRef:
+    name: default

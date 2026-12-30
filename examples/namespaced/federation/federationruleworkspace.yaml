@@ -1,0 +1,13 @@
+apiVersion: federation.anthropic.m.crossplane.io/v1alpha1
+kind: FederationRuleWorkspace
+metadata:
+  name: research-deploy-regulated
+  namespace: crossplane-system
+spec:
+  forProvider:
+    federationRuleIdRef:
+      name: research-deploy
+    workspaceId: wrkspc_REPLACE_ME
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

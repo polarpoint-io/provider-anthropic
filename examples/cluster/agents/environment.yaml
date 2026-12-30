@@ -1,0 +1,21 @@
+apiVersion: agents.anthropic.crossplane.io/v1alpha1
+kind: Environment
+metadata:
+  name: python
+spec:
+  forProvider:
+    name: python-data-analysis
+    description: Python environment with data-analysis packages.
+    config:
+      cloud:
+        networking:
+          limited:
+            allowPackageManagers: true
+            allowedHosts:
+              - api.example.com
+        packages:
+          pip:
+            - pandas
+            - numpy
+  providerConfigRef:
+    name: default

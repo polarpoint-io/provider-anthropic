@@ -1,0 +1,10 @@
+apiVersion: federation.anthropic.crossplane.io/v1alpha1
+kind: FederationIssuer
+metadata:
+  name: github-actions
+spec:
+  forProvider:
+    name: github-actions
+    issuerUrl: https://token.actions.githubusercontent.com
+  providerConfigRef:
+    name: default

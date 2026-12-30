@@ -1,0 +1,31 @@
+apiVersion: agents.anthropic.crossplane.io/v1alpha1
+kind: Deployment
+metadata:
+  name: daily-report
+spec:
+  forProvider:
+    name: Daily order report
+    agent:
+      agent:
+        idRef:
+          name: example
+    environmentIdRef:
+      name: python
+    vaultIdsRefs:
+      - name: example
+    initialEvents:
+      - userMessage:
+          content:
+            - text:
+                text: Compile yesterday's orders into report.md.
+    resources:
+      - memoryStore:
+          memoryStoreIdRef:
+            name: runbooks
+          access: read_only
+    schedule:
+      cron:
+        expression: 0 9 * * 1-5
+        timezone: Europe/London
+  providerConfigRef:
+    name: default

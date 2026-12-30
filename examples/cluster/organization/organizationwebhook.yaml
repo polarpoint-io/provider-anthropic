@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: example-webhook
+  namespace: crossplane-system
+type: Opaque
+stringData:
+  url: https://example.com/anthropic-webhooks
+---
+apiVersion: organization.anthropic.crossplane.io/v1alpha1
+kind: OrganizationWebhook
+metadata:
+  name: enforcement
+spec:
+  forProvider:
+    name: Enforcement actions
+    enabledEvents:
+      - user_profile.enforcement_action_opened
+      - user_profile.enforcement_action_resolved
+    urlSecretRef:
+      name: example-webhook
+      namespace: crossplane-system
+      key: url
+  providerConfigRef:
+    name: default

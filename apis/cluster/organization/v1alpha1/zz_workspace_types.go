@@ -13,7 +13,7 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
-type DataResidencyInitParameters struct {
+type WorkspaceDataResidencyInitParameters struct {
 
 	// element list ["unrestricted"].
 	// Removing it from the configuration keeps the current value.
@@ -39,7 +39,7 @@ type DataResidencyInitParameters struct {
 	WorkspaceGeo *string `json:"workspaceGeo,omitempty" tf:"workspace_geo,omitempty"`
 }
 
-type DataResidencyObservation struct {
+type WorkspaceDataResidencyObservation struct {
 
 	// element list ["unrestricted"].
 	// Removing it from the configuration keeps the current value.
@@ -65,7 +65,7 @@ type DataResidencyObservation struct {
 	WorkspaceGeo *string `json:"workspaceGeo,omitempty" tf:"workspace_geo,omitempty"`
 }
 
-type DataResidencyParameters struct {
+type WorkspaceDataResidencyParameters struct {
 
 	// element list ["unrestricted"].
 	// Removing it from the configuration keeps the current value.
@@ -94,11 +94,11 @@ type DataResidencyParameters struct {
 	WorkspaceGeo *string `json:"workspaceGeo,omitempty" tf:"workspace_geo,omitempty"`
 }
 
-type WorkspaceInitParameters struct {
+type WorkspaceInitParameters_2 struct {
 
 	// (Attributes) Data residency configuration for the workspace. If omitted, defaults to workspace_geo: "us", allowed_inference_geos: "unrestricted", and default_inference_geo: "global".
 	// Removing it from the configuration keeps the current value. (see below for nested schema)
-	DataResidency *DataResidencyInitParameters `json:"dataResidency,omitempty" tf:"data_residency,omitempty"`
+	DataResidency *WorkspaceDataResidencyInitParameters `json:"dataResidency,omitempty" tf:"data_residency,omitempty"`
 
 	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
@@ -136,7 +136,16 @@ type WorkspaceInitParameters struct {
 	//
 	// A workspace and its key must have the same user profile, or both have none.
 	// This value cannot be changed once it is set: a plan that changes it fails.
+	// +crossplane:generate:reference:type=github.com/polarpoint-io/provider-anthropic/apis/cluster/organization/v1alpha1.ExternalKey
 	ExternalKeyID *string `json:"externalKeyId,omitempty" tf:"external_key_id,omitempty"`
+
+	// Reference to a ExternalKey in organization to populate externalKeyId.
+	// +kubebuilder:validation:Optional
+	ExternalKeyIDRef *v2.Reference `json:"externalKeyIdRef,omitempty" tf:"-"`
+
+	// Selector for a ExternalKey in organization to populate externalKeyId.
+	// +kubebuilder:validation:Optional
+	ExternalKeyIDSelector *v2.Selector `json:"externalKeyIdSelector,omitempty" tf:"-"`
 
 	// (String) Name of the Workspace.
 	// Name of the Workspace.
@@ -157,7 +166,7 @@ type WorkspaceInitParameters struct {
 	UserProfileID *string `json:"userProfileId,omitempty" tf:"user_profile_id,omitempty"`
 }
 
-type WorkspaceObservation struct {
+type WorkspaceObservation_2 struct {
 
 	// (String) RFC 3339 datetime string indicating when the Workspace was archived, or null if the Workspace is not archived.
 	// RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived.
@@ -192,7 +201,7 @@ type WorkspaceObservation struct {
 
 	// (Attributes) Data residency configuration for the workspace. If omitted, defaults to workspace_geo: "us", allowed_inference_geos: "unrestricted", and default_inference_geo: "global".
 	// Removing it from the configuration keeps the current value. (see below for nested schema)
-	DataResidency *DataResidencyObservation `json:"dataResidency,omitempty" tf:"data_residency,omitempty"`
+	DataResidency *WorkspaceDataResidencyObservation `json:"dataResidency,omitempty" tf:"data_residency,omitempty"`
 
 	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
@@ -254,12 +263,12 @@ type WorkspaceObservation struct {
 	UserProfileID *string `json:"userProfileId,omitempty" tf:"user_profile_id,omitempty"`
 }
 
-type WorkspaceParameters struct {
+type WorkspaceParameters_2 struct {
 
 	// (Attributes) Data residency configuration for the workspace. If omitted, defaults to workspace_geo: "us", allowed_inference_geos: "unrestricted", and default_inference_geo: "global".
 	// Removing it from the configuration keeps the current value. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	DataResidency *DataResidencyParameters `json:"dataResidency,omitempty" tf:"data_residency,omitempty"`
+	DataResidency *WorkspaceDataResidencyParameters `json:"dataResidency,omitempty" tf:"data_residency,omitempty"`
 
 	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	// +kubebuilder:validation:Optional
@@ -299,8 +308,17 @@ type WorkspaceParameters struct {
 	//
 	// A workspace and its key must have the same user profile, or both have none.
 	// This value cannot be changed once it is set: a plan that changes it fails.
+	// +crossplane:generate:reference:type=github.com/polarpoint-io/provider-anthropic/apis/cluster/organization/v1alpha1.ExternalKey
 	// +kubebuilder:validation:Optional
 	ExternalKeyID *string `json:"externalKeyId,omitempty" tf:"external_key_id,omitempty"`
+
+	// Reference to a ExternalKey in organization to populate externalKeyId.
+	// +kubebuilder:validation:Optional
+	ExternalKeyIDRef *v2.Reference `json:"externalKeyIdRef,omitempty" tf:"-"`
+
+	// Selector for a ExternalKey in organization to populate externalKeyId.
+	// +kubebuilder:validation:Optional
+	ExternalKeyIDSelector *v2.Selector `json:"externalKeyIdSelector,omitempty" tf:"-"`
 
 	// (String) Name of the Workspace.
 	// Name of the Workspace.
@@ -327,7 +345,7 @@ type WorkspaceParameters struct {
 // WorkspaceSpec defines the desired state of Workspace
 type WorkspaceSpec struct {
 	v2.ClusterManagedResourceSpec `json:",inline"`
-	ForProvider                   WorkspaceParameters `json:"forProvider"`
+	ForProvider                   WorkspaceParameters_2 `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -338,13 +356,13 @@ type WorkspaceSpec struct {
 	// required on creation, but we do not desire to update them after creation,
 	// for example because of an external controller is managing them, like an
 	// autoscaler.
-	InitProvider WorkspaceInitParameters `json:"initProvider,omitempty"`
+	InitProvider WorkspaceInitParameters_2 `json:"initProvider,omitempty"`
 }
 
 // WorkspaceStatus defines the observed state of Workspace.
 type WorkspaceStatus struct {
 	v2.ManagedResourceStatus `json:",inline"`
-	AtProvider               WorkspaceObservation `json:"atProvider,omitempty"`
+	AtProvider               WorkspaceObservation_2 `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

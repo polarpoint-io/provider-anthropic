@@ -1,0 +1,11 @@
+apiVersion: organization.anthropic.m.crossplane.io/v1alpha1
+kind: RBACGroup
+metadata:
+  name: engineering
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: Engineering
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

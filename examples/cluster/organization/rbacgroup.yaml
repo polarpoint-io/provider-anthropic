@@ -1,0 +1,9 @@
+apiVersion: organization.anthropic.crossplane.io/v1alpha1
+kind: RBACGroup
+metadata:
+  name: engineering
+spec:
+  forProvider:
+    name: Engineering
+  providerConfigRef:
+    name: default

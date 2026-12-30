@@ -1,0 +1,15 @@
+# Deleting this leaves the settings of the Slack workspace as they are.
+apiVersion: claudetag.anthropic.crossplane.io/v1alpha1
+kind: SlackWorkspace
+metadata:
+  name: example
+  annotations:
+    # Connecting Slack creates the workspace, and its ID has to be given here.
+    crossplane.io/external-name: slws_REPLACE_ME
+spec:
+  forProvider:
+    settings:
+      enabled: true
+      instructions: Keep replies short.
+  providerConfigRef:
+    name: default

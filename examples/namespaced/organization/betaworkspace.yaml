@@ -1,0 +1,23 @@
+# Do not manage the same workspace with a Workspace and a BetaWorkspace.
+apiVersion: organization.anthropic.m.crossplane.io/v1alpha1
+kind: BetaWorkspace
+metadata:
+  name: regulated
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: regulated
+    tags:
+      team: platform
+    betas:
+      - efs-2026-10-01
+    inferenceDataPrivacy:
+      safeguardsStorage:
+        external:
+          externalStorageIdRef:
+            name: retention
+    # Deleting a workspace archives it permanently. Set this to false first.
+    deletionProtection: true
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

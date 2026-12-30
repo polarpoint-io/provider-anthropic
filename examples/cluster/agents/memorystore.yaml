@@ -1,0 +1,10 @@
+apiVersion: agents.anthropic.crossplane.io/v1alpha1
+kind: MemoryStore
+metadata:
+  name: runbooks
+spec:
+  forProvider:
+    name: team-runbooks
+    description: Runbooks the agent reads before acting and extends with what it learns.
+  providerConfigRef:
+    name: default

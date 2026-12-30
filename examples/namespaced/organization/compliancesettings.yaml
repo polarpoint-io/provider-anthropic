@@ -1,0 +1,13 @@
+# The settings always exist. Deleting this leaves them as they are.
+apiVersion: organization.anthropic.m.crossplane.io/v1alpha1
+kind: ComplianceSettings
+metadata:
+  name: organization
+  namespace: crossplane-system
+spec:
+  forProvider:
+    state:
+      enabled: {}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

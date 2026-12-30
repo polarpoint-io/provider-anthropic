@@ -1,0 +1,10 @@
+apiVersion: bedrock.anthropic.crossplane.io/v1alpha1
+kind: BedrockMemoryStore
+metadata:
+  name: preferences
+spec:
+  forProvider:
+    name: User Preferences
+    description: Per-user preferences and project context.
+  providerConfigRef:
+    name: bedrock

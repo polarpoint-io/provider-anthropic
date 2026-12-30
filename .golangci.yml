@@ -84,11 +84,16 @@ linters:
       - linters:
           - dupl
           - errcheck
+          - goconst
           - gocyclo
           - gosec
           - scopelint
           - unparam
         path: _test(ing)?\.go
+      # The tables here name each Terraform resource once.
+      - linters:
+          - goconst
+        path: ^config/
       - linters:
           - gocritic
         path: _test\.go

@@ -1,0 +1,12 @@
+apiVersion: agents.anthropic.crossplane.io/v1alpha1
+kind: Memory
+metadata:
+  name: flaky-jobs
+spec:
+  forProvider:
+    memoryStoreIdRef:
+      name: runbooks
+    path: /runbooks/flaky-jobs.md
+    content: Re-run a failed job once before you investigate; a second failure is not a flake.
+  providerConfigRef:
+    name: default

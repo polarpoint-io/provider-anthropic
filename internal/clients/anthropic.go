@@ -63,14 +63,6 @@ func TerraformSetupBuilder() terraform.SetupFn {
 		if !ok {
 			return ps, errors.New(errNotTerraformed)
 		}
-		// Each reconcile configures its own instance, so credentials are never
-		// shared between ProviderConfigs.
-		p, err := withDeletionProtection(xpprovider.New(), tr)
-		if err != nil {
-			return ps, err
-		}
-		ps.FrameworkProvider = p
-
 		pcSpec, err := resolveProviderConfig(ctx, client, mg)
 		if err != nil {
 			return terraform.Setup{}, errors.Wrap(err, "cannot resolve provider config")
@@ -85,6 +77,12 @@ func TerraformSetupBuilder() terraform.SetupFn {
 			return ps, err
 		}
 		ps.Configuration = cfg
+		// Each reconcile configures its own instance, so credentials are never
+		// shared between ProviderConfigs.
+		ps.FrameworkProvider, err = adapt(xpprovider.New(), tr, cfg)
+		if err != nil {
+			return ps, err
+		}
 		return ps, nil
 	}
 }

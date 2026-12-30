@@ -1,0 +1,17 @@
+apiVersion: agents.anthropic.m.crossplane.io/v1alpha1
+kind: TunnelCertificate
+metadata:
+  name: internal
+  namespace: crossplane-system
+spec:
+  forProvider:
+    tunnelIdRef:
+      name: internal
+    # The CA certificate that your gateway's server certificate chains to.
+    caCertificatePem: |
+      -----BEGIN CERTIFICATE-----
+      REPLACE_ME
+      -----END CERTIFICATE-----
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

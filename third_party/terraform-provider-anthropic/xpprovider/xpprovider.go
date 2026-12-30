@@ -8,6 +8,7 @@ import (
 	fwprovider "github.com/hashicorp/terraform-plugin-framework/provider"
 
 	"github.com/anthropics/terraform-provider-anthropic/internal"
+	"github.com/anthropics/terraform-provider-anthropic/internal/takeover"
 )
 
 // Version is the vendored release of the Terraform provider.
@@ -15,5 +16,6 @@ const Version = "0.5.1"
 
 // New returns a new, unconfigured instance of the Terraform provider.
 func New() fwprovider.Provider {
+	takeover.Forget()
 	return internal.NewProvider(Version)()
 }

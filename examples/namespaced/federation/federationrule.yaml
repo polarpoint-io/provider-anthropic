@@ -1,0 +1,25 @@
+apiVersion: federation.anthropic.m.crossplane.io/v1alpha1
+kind: FederationRule
+metadata:
+  name: research-deploy
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: research-deploy
+    issuerIdRef:
+      name: github-actions
+    match:
+      claims:
+        event_name: push
+        ref: refs/heads/main
+        repository_id: "123456789"
+    oauthScope: workspace:developer
+    target:
+      serviceAccount:
+        serviceAccountIdRef:
+          name: research-ci
+    workspaceIdRef:
+      name: research
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

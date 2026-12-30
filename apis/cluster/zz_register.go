@@ -11,6 +11,9 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 
 	v1alpha1 "github.com/polarpoint-io/provider-anthropic/apis/cluster/agents/v1alpha1"
+	v1alpha1bedrock "github.com/polarpoint-io/provider-anthropic/apis/cluster/bedrock/v1alpha1"
+	v1alpha1claudetag "github.com/polarpoint-io/provider-anthropic/apis/cluster/claudetag/v1alpha1"
+	v1alpha1federation "github.com/polarpoint-io/provider-anthropic/apis/cluster/federation/v1alpha1"
 	v1alpha1organization "github.com/polarpoint-io/provider-anthropic/apis/cluster/organization/v1alpha1"
 	v1alpha1cluster "github.com/polarpoint-io/provider-anthropic/apis/cluster/v1alpha1"
 	v1beta1 "github.com/polarpoint-io/provider-anthropic/apis/cluster/v1beta1"
@@ -20,6 +23,9 @@ func init() {
 	// Register the types with the Scheme so the components can map objects to GroupVersionKinds and back
 	AddToSchemes = append(AddToSchemes,
 		v1alpha1.SchemeBuilder.AddToScheme,
+		v1alpha1bedrock.SchemeBuilder.AddToScheme,
+		v1alpha1claudetag.SchemeBuilder.AddToScheme,
+		v1alpha1federation.SchemeBuilder.AddToScheme,
 		v1alpha1organization.SchemeBuilder.AddToScheme,
 		v1alpha1cluster.SchemeBuilder.AddToScheme,
 		v1beta1.SchemeBuilder.AddToScheme,

@@ -9,18 +9,68 @@ import (
 )
 
 // ExternalNameConfigs contains all external name configurations for this
-// provider. The API assigns every ID, and the Terraform provider reports it as
-// "id".
+// provider. The Terraform provider reports the ID of most objects as "id".
+// Objects with a parent take the parent's ID as a separate argument.
 var ExternalNameConfigs = map[string]config.ExternalName{
 	// organization
-	// Workspace ID: wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ
-	"anthropic_workspace": identifierFromProvider("missing required workspace_id parameter"),
-	// Service account ID: svac_01AbCdEf23GhIj
-	"anthropic_service_account": identifierFromProvider("missing required service_account_id parameter"),
+	"anthropic_workspace":                 identifierFromProvider("missing required workspace_id parameter"),
+	"anthropic_beta_workspace":            identifierFromProvider("missing required workspace_id parameter"),
+	"anthropic_workspace_member":          config.IdentifierFromProvider,
+	"anthropic_workspace_service_account": config.IdentifierFromProvider,
+	"anthropic_service_account":           identifierFromProvider("missing required service_account_id parameter"),
+	"anthropic_external_key":              identifierFromProvider("missing required external_key_id parameter"),
+	"anthropic_beta_external_storage":     identifierFromProvider("missing required external_storage_id parameter"),
+	"anthropic_telemetry_destination":     identifierFromProvider("missing required destination_id parameter"),
+	"anthropic_compliance_settings":       complianceSettings(),
+	"anthropic_beta_spend_limit":          identifierFromProvider("missing required spend_limit_id parameter"),
+	"anthropic_beta_organization_webhook": identifierFromProvider("missing required webhook_endpoint_id parameter"),
+	"anthropic_rbac_group":                identifierFromProvider("missing required rbac_group_id parameter"),
+	"anthropic_rbac_group_member":         config.IdentifierFromProvider,
+
+	// federation
+	"anthropic_federation_issuer":         identifierFromProvider("missing required federation_issuer_id parameter"),
+	"anthropic_federation_rule":           identifierFromProvider("missing required federation_rule_id parameter"),
+	"anthropic_federation_rule_workspace": config.IdentifierFromProvider,
 
 	// agents
-	// Credential ID: vcrd_01AbCdEf23GhIj. The vault is a separate argument.
-	"anthropic_beta_vault_credential": identifierFromProvider("missing required credential_id parameter"),
+	"anthropic_beta_agent":              identifierFromProvider("missing required agent_id parameter"),
+	"anthropic_beta_environment":        identifierFromProvider("missing required environment_id parameter"),
+	"anthropic_beta_vault":              identifierFromProvider("missing required vault_id parameter"),
+	"anthropic_beta_vault_credential":   identifierFromProvider("missing required credential_id parameter"),
+	"anthropic_skill":                   identifierFromProvider("missing required skill_id parameter"),
+	"anthropic_beta_memory_store":       identifierFromProvider("missing required memory_store_id parameter"),
+	"anthropic_beta_memory":             identifierFromProvider("missing required memory_id parameter"),
+	"anthropic_beta_deployment":         identifierFromProvider("missing required deployment_id parameter"),
+	"anthropic_beta_tunnel":             identifierFromProvider("missing required tunnel_id parameter"),
+	"anthropic_beta_tunnel_certificate": identifierFromProvider("missing required certificate_id parameter"),
+
+	// bedrock
+	"anthropic_beta_bedrock_agent":        identifierFromProvider("missing required agent_id parameter"),
+	"anthropic_beta_bedrock_memory_store": identifierFromProvider("missing required memory_store_id parameter"),
+	"anthropic_beta_bedrock_memory":       identifierFromProvider("missing required memory_id parameter"),
+
+	// claudetag
+	"anthropic_beta_claude_tag_slack_workspace": slackWorkspace(),
+	"anthropic_beta_claude_tag_slack_channel":   identifierFromProvider("missing required id parameter"),
+	"anthropic_beta_claude_tag_bundle_target":   identifierFromProvider("missing required target_id parameter"),
+}
+
+// complianceSettings names the settings of the organization, which exist
+// exactly once and have no ID.
+func complianceSettings() config.ExternalName {
+	e := config.IdentifierFromProvider
+	e.GetExternalNameFn = func(map[string]any) (string, error) { return "compliance-settings", nil }
+	return e
+}
+
+// slackWorkspace identifies a Slack workspace by the ID in the external name
+// annotation. Connecting Slack creates it; the provider only manages its
+// settings. The ID says nothing about the resource's name, so there is no
+// default.
+func slackWorkspace() config.ExternalName {
+	e := config.ParameterAsIdentifier("id")
+	e.DisableNameInitializer = true
+	return e
 }
 
 // ExternalNameConfigurations applies all external name configs listed in the

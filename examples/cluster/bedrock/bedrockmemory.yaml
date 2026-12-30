@@ -1,0 +1,12 @@
+apiVersion: bedrock.anthropic.crossplane.io/v1alpha1
+kind: BedrockMemory
+metadata:
+  name: formatting
+spec:
+  forProvider:
+    memoryStoreIdRef:
+      name: preferences
+    path: /preferences/formatting.md
+    content: Prefers short answers, with dates in ISO 8601 format.
+  providerConfigRef:
+    name: bedrock

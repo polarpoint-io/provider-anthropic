@@ -1,0 +1,14 @@
+apiVersion: claudetag.anthropic.m.crossplane.io/v1alpha1
+kind: BundleTarget
+metadata:
+  name: support
+  namespace: crossplane-system
+spec:
+  forProvider:
+    bundleId: capp_REPLACE_ME
+    type: slack_channel
+    slackChannelIdRef:
+      name: support
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

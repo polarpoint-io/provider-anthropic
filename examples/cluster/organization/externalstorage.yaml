@@ -1,0 +1,13 @@
+apiVersion: organization.anthropic.crossplane.io/v1alpha1
+kind: ExternalStorage
+metadata:
+  name: retention
+spec:
+  forProvider:
+    providerConfig:
+      aws:
+        accountId: "111122223333"
+        bucketName: example-safety-retention
+        region: us-east-1
+  providerConfigRef:
+    name: default
