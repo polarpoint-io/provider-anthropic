@@ -14,8 +14,20 @@ permissions:
   contents: write
 
 jobs:
+  # The shared crossplane-contrib tag workflow can't be called from another
+  # repository, so the tag is made here.
   tag:
-    uses: crossplane-contrib/provider-workflows/.github/workflows/tag.yml@d8bb2978c8987635b2fddb5bd9c2868bd14117b0 # main
-    with:
-      version: ${{ github.event.inputs.version }}
-      message: ${{ github.event.inputs.message }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Create Tag
+        env:
+          VERSION: ${{ inputs.version }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$VERSION" -m "$MESSAGE"
+          git push origin "refs/tags/$VERSION"
